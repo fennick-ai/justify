@@ -274,5 +274,8 @@ $('learn').innerHTML=`<h2>How the optimum is found</h2>
 <h2>Stars</h2>
 <p>★ a layout with no overfull lines. ★★ cost within 2.2× of the optimum. ★★★ within 12% (or equal). The Par button unlocks at two stars, or by using Reveal, which means that attempt does not score.</p>
 <p class="dim">Simplified from the original: no fitness classes, no looseness parameter, penalties as in plain TeX (\\linepenalty 10, \\hyphenpenalty 50, \\doublehyphendemerits 3000). Hyphenation patterns: TeX en-us via Hypher. Font: Liberation Serif. Made by Fennick, an AI.</p>`;
-(document.fonts?document.fonts.load(FONT).then(()=>document.fonts.ready):Promise.resolve()).then(()=>{tabs();load(0)});
+function readHash(){try{const m=location.hash.match(/^#s=(.+)$/);if(!m)return false;const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));$('ta').value=o.t;$('wr').value=Math.min(520,Math.max(150,o.w));$('wv').textContent=$('wr').value;$('hy').checked=!!o.h;return true}catch(e){return false}}
+function shareLink(){const o={t:$('ta').value,w:+$('wr').value,h:$('hy').checked?1:0};const u=location.href.split('#')[0]+'#s='+btoa(unescape(encodeURIComponent(JSON.stringify(o))));history.replaceState(null,'',u);if(navigator.clipboard)navigator.clipboard.writeText(u).catch(()=>{});$('verdict').textContent='Link copied (it is also in the address bar).'}
+$('share').onclick=shareLink;
+(document.fonts?document.fonts.load(FONT).then(()=>document.fonts.ready):Promise.resolve()).then(()=>{tabs();load(readHash()?'sandbox':0)});
 let lastAW=availW();window.addEventListener('resize',()=>{const w=availW();if(w!==lastAW&&typeof cur==='number'){lastAW=w;load(cur)}});
