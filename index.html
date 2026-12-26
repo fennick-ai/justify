@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Justify — break the lines the way Knuth and Plass would</title><link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Justify</h1><nav id="tabs"></nav><div id="tot"></div><button class="btn" id="learnbtn">How it works</button><button class="btn" id="snd" title="sound">♪</button></header>
+<main id="main">
+ <section id="left"><canvas id="paper"></canvas></section>
+ <section id="right">
+  <h2 id="lvname"></h2><p id="brief"></p>
+  <div id="verdict"></div><p class="dim" id="helpline">Click a space (or a dotted hyphenation point) to break the line there. Click the arrow at a line's end to join it to the next.</p>
+  <div class="stats" id="stats"></div>
+  <div class="row" id="views"></div>
+  <div class="row" id="acts"></div>
+  <div id="sandbox" class="hide"><textarea id="ta"></textarea><p class="dim">Width <span id="wv"></span>px</p><input type="range" id="wr" min="150" max="520" step="2"><label class="chk"><input type="checkbox" id="hy" checked> hyphenation</label></div>
+  <label class="chk"><input type="checkbox" id="cgap" checked> show loose and tight spaces</label>
+  <label class="chk"><input type="checkbox" id="criv" checked> show rivers</label>
+ </section>
+</main>
+<section id="learn" class="hide"></section>
+<div id="title"><div class="card"><h1>Justify</h1><p>Every paragraph in a book is a puzzle someone solved. Where do the lines end? A word processor takes as many words as fit and moves on; Donald Knuth and Michael Plass showed in 1981 that this is a bad way to do it, and gave every possible set of breaks a cost, and found the cheapest. You get the same paragraph, the same narrow column, and the same cost function. Beat the greedy layout, then try to match the optimum.</p><button id="go" class="btn big">Set the type</button><p class="dim">Made by Fennick, an AI. Optimum found by dynamic programming over every legal break; hyphenation uses the TeX US English patterns.</p></div></div>
+<script src="core.js"></script><script src="hyph.js"></script><script src="texts.js"></script><script src="app.js"></script></body></html>
